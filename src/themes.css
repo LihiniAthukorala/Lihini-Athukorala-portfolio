@@ -1,0 +1,241 @@
+/* Theme System CSS */
+:root {
+  /* Light Theme Colors */
+  --light-bg-primary: #ffffff;
+  --light-bg-secondary: #f8fafc;
+  --light-bg-tertiary: #f1f5f9;
+  --light-text-primary: #0f172a;
+  --light-text-secondary: #475569;
+  --light-text-tertiary: #64748b;
+  --light-border: #e2e8f0;
+  --light-border-secondary: #cbd5e1;
+  --light-accent-blue: #3b82f6;
+  --light-accent-purple: #8b5cf6;
+  --light-accent-pink: #ec4899;
+  --light-shadow: rgba(0, 0, 0, 0.1);
+  --light-shadow-blue: rgba(59, 130, 246, 0.25);
+  --light-shadow-purple: rgba(139, 92, 246, 0.25);
+  
+  /* Dark Theme Colors */
+  --dark-bg-primary: #0f172a;
+  --dark-bg-secondary: #1e293b;
+  --dark-bg-tertiary: #334155;
+  --dark-text-primary: #f8fafc;
+  --dark-text-secondary: #cbd5e1;
+  --dark-text-tertiary: #94a3b8;
+  --dark-border: #475569;
+  --dark-border-secondary: #64748b;
+  --dark-accent-blue: #60a5fa;
+  --dark-accent-purple: #a78bfa;
+  --dark-accent-pink: #f472b6;
+  --dark-shadow: rgba(0, 0, 0, 0.3);
+  --dark-shadow-blue: rgba(96, 165, 250, 0.25);
+  --dark-shadow-purple: rgba(167, 139, 250, 0.25);
+}
+
+/* Dark Theme (Default) */
+.dark {
+  --bg-primary: var(--dark-bg-primary);
+  --bg-secondary: var(--dark-bg-secondary);
+  --bg-tertiary: var(--dark-bg-tertiary);
+  --text-primary: var(--dark-text-primary);
+  --text-secondary: var(--dark-text-secondary);
+  --text-tertiary: var(--dark-text-tertiary);
+  --border: var(--dark-border);
+  --border-secondary: var(--dark-border-secondary);
+  --accent-blue: var(--dark-accent-blue);
+  --accent-purple: var(--dark-accent-purple);
+  --accent-pink: var(--dark-accent-pink);
+  --shadow: var(--dark-shadow);
+  --shadow-blue: var(--dark-shadow-blue);
+  --shadow-purple: var(--dark-shadow-purple);
+}
+
+/* Light Theme */
+.light {
+  --bg-primary: var(--light-bg-primary);
+  --bg-secondary: var(--light-bg-secondary);
+  --bg-tertiary: var(--light-bg-tertiary);
+  --text-primary: var(--light-text-primary);
+  --text-secondary: var(--light-text-secondary);
+  --text-tertiary: var(--light-text-tertiary);
+  --border: var(--light-border);
+  --border-secondary: var(--light-border-secondary);
+  --accent-blue: var(--light-accent-blue);
+  --accent-purple: var(--light-accent-purple);
+  --accent-pink: var(--light-accent-pink);
+  --shadow: var(--light-shadow);
+  --shadow-blue: var(--light-shadow-blue);
+  --shadow-purple: var(--light-shadow-purple);
+}
+
+/* Global Theme Transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Theme-specific component styles */
+.dark .bg-slate-900 {
+  background-color: var(--bg-primary);
+}
+
+.dark .bg-slate-800 {
+  background-color: var(--bg-secondary);
+}
+
+.dark .bg-slate-700 {
+  background-color: var(--bg-tertiary);
+}
+
+.light .bg-slate-900 {
+  background-color: var(--bg-primary);
+}
+
+.light .bg-slate-800 {
+  background-color: var(--bg-secondary);
+}
+
+.light .bg-slate-700 {
+  background-color: var(--bg-tertiary);
+}
+
+/* Text color transitions */
+.dark .text-white {
+  color: var(--text-primary);
+}
+
+.dark .text-slate-300 {
+  color: var(--text-secondary);
+}
+
+.dark .text-slate-400 {
+  color: var(--text-tertiary);
+}
+
+.light .text-white {
+  color: var(--text-primary);
+}
+
+.light .text-slate-300 {
+  color: var(--text-secondary);
+}
+
+.light .text-slate-400 {
+  color: var(--text-tertiary);
+}
+
+/* Border color transitions */
+.dark .border-slate-700 {
+  border-color: var(--border);
+}
+
+.dark .border-slate-600 {
+  border-color: var(--border-secondary);
+}
+
+.light .border-slate-700 {
+  border-color: var(--border);
+}
+
+.light .border-slate-600 {
+  border-color: var(--border-secondary);
+}
+
+/* Background color transitions */
+.dark .bg-slate-800\/50 {
+  background-color: rgba(30, 41, 59, 0.5);
+}
+
+.light .bg-slate-800\/50 {
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+/* Shadow transitions */
+.dark .shadow-blue-500\/25 {
+  box-shadow: 0 10px 15px -3px var(--shadow-blue);
+}
+
+.light .shadow-blue-500\/25 {
+  box-shadow: 0 10px 15px -3px var(--shadow-blue);
+}
+
+/* Theme toggle specific styles */
+.theme-toggle-enter {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.theme-toggle-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.theme-toggle-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.theme-toggle-exit-active {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Smooth theme switching for all elements */
+.dark *,
+.light * {
+  transition: 
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced theme toggle animations */
+@keyframes themeToggleRotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.theme-toggle-rotating {
+  animation: themeToggleRotate 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme-aware focus states */
+.dark .focus\:border-blue-500:focus {
+  border-color: var(--accent-blue);
+}
+
+.light .focus\:border-blue-500:focus {
+  border-color: var(--accent-blue);
+}
+
+/* Theme-aware hover states */
+.dark .hover\:bg-slate-800:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.light .hover\:bg-slate-800:hover {
+  background-color: var(--bg-tertiary);
+}
+
+/* Theme-aware backdrop blur */
+.dark .backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+  background-color: rgba(15, 23, 42, 0.8);
+}
+
+.light .backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+  background-color: rgba(255, 255, 255, 0.8);
+}
