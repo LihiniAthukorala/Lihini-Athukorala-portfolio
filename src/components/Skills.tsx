@@ -1,13 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { fetchGitHubRepos, fetchRepoLanguages, aggregateLanguages, getTopLanguages } from '../services/githubApi';
-import { Loader2, Code, Wrench, BookOpen, Database } from 'lucide-react';
+import { Code, Wrench, BookOpen, Database } from 'lucide-react';
 
 const Skills = () => {
-  const [languages, setLanguages] = useState<{ name: string; percentage: number }[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [animateBars, setAnimateBars] = useState(false);
-  const skillsRef = useRef<HTMLElement>(null);
-
   // Programming Languages
   const programmingLanguages = [
     { name: 'Python', level: 90, icon: '🐍' },
@@ -53,65 +46,6 @@ const Skills = () => {
     { name: 'SQL Server', level: 75, icon: '🗄️' },
   ];
 
-  useEffect(() => {
-    const fetchLanguagesData = async () => {
-      try {
-        setLoading(true);
-        const repos = await fetchGitHubRepos();
-        
-        const languagesPromises = repos.map(repo => fetchRepoLanguages(repo.languages_url));
-        const reposLanguages = await Promise.all(languagesPromises);
-        
-        const aggregated = aggregateLanguages(reposLanguages);
-        const topLanguages = getTopLanguages(aggregated, 8);
-        
-        setLanguages(topLanguages);
-      } catch (error) {
-        console.error('Error fetching languages:', error);
-        // Fallback data
-        setLanguages([
-          { name: 'JavaScript', percentage: 35 },
-          { name: 'TypeScript', percentage: 25 },
-          { name: 'Python', percentage: 20 },
-          { name: 'Java', percentage: 15 },
-          { name: 'CSS', percentage: 5 },
-        ]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchLanguagesData();
-  }, []);
-
-  // Intersection Observer for progress bar animations
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setAnimateBars(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.3,
-        rootMargin: '0px 0px -100px 0px'
-      }
-    );
-
-    if (skillsRef.current) {
-      observer.observe(skillsRef.current);
-    }
-
-    return () => {
-      if (skillsRef.current) {
-        observer.unobserve(skillsRef.current);
-      }
-    };
-  }, []);
-
   const skillCategories = [
     {
       title: 'Programming Languages',
@@ -140,57 +74,55 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" ref={skillsRef} className="py-20 bg-slate-900/50 backdrop-blur-sm relative">
+    <section id="skills" className="py-20 bg-slate-900/50 backdrop-blur-sm relative overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Skills & Technologies</h2>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            Technologies and tools I work with, dynamically updated from my GitHub repositories
+            Technologies and tools I work with
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="space-y-16">
           {skillCategories.map((category, categoryIndex) => (
-            <div
-              key={categoryIndex}
-              className="bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 hover:bg-slate-700/80 transition-all duration-300 border border-slate-700/50"
-            >
-              <div className="flex items-center justify-center mb-6">
+            <div key={categoryIndex} className="relative">
+              <div className="flex items-center justify-center mb-8 gap-3">
                 {category.icon}
-                <h3 className="text-2xl font-bold text-white ml-3">{category.title}</h3>
+                <h3 className="text-2xl font-bold text-white">{category.title}</h3>
               </div>
-              
-              {category.isLoading ? (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="w-8 h-8 text-blue-400 animate-spin" />
-                  <span className="ml-2 text-slate-400">Loading from GitHub...</span>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skillIndex}>
-                      <div className="flex justify-between items-center mb-2">
-                        <div className="flex items-center">
-                          <span className="text-2xl mr-3">{skill.icon}</span>
-                          <span className="text-slate-300 font-medium">{skill.name}</span>
-                        </div>
-                        <span className="text-slate-400 text-sm">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
-                        <div
-                          className={`bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full transition-all duration-1000 ease-out ${
-                            animateBars ? 'w-full' : 'w-0'
-                          }`}
-                          style={{ 
-                            width: animateBars ? `${skill.level}%` : '0%',
-                            transitionDelay: `${skillIndex * 100}ms`
-                          }}
-                        ></div>
-                      </div>
+
+              <div className="flex overflow-hidden group">
+                <div className="flex min-w-full shrink-0 animate-marquee items-center justify-around gap-8 py-4">
+                  {category.skills.map((skill, index) => (
+                    <div
+                      key={index}
+                      className="flex flex-col items-center justify-center gap-2 group/skill px-8"
+                    >
+                      <span className="text-4xl transform transition-transform duration-300 group-hover/skill:scale-110">
+                        {skill.icon}
+                      </span>
+                      <span className="text-slate-300 font-medium text-sm whitespace-nowrap">
+                        {skill.name}
+                      </span>
                     </div>
                   ))}
                 </div>
-              )}
+                <div aria-hidden="true" className="flex min-w-full shrink-0 animate-marquee items-center justify-around gap-8 py-4">
+                  {category.skills.map((skill, index) => (
+                    <div
+                      key={`clone-${index}`}
+                      className="flex flex-col items-center justify-center gap-2 group/skill px-8"
+                    >
+                      <span className="text-4xl transform transition-transform duration-300 group-hover/skill:scale-110">
+                        {skill.icon}
+                      </span>
+                      <span className="text-slate-300 font-medium text-sm whitespace-nowrap">
+                        {skill.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
